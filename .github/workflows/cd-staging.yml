@@ -1,0 +1,42 @@
+name: CD - Backend Staging
+
+on:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.x'
+
+      - name: Build backend
+        run: dotnet build backend/IntelligentSupplyChain/SupplyChain.API/SupplyChain.API.csproj -c Release
+
+      - name: Publish backend
+        run: dotnet publish backend/IntelligentSupplyChain/SupplyChain.API/SupplyChain.API.csproj -c Release --no-build -o ./publish
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure Staging
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: supplychain-api-staging
+          package: ./publish
