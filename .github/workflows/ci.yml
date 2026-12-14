@@ -13,9 +13,21 @@ jobs:
   ci-check:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: backend/IntelligentSupplyChain
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify CI pipeline
-        run: echo "CI pipeline is working"
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore IntelligentSupplyChain.slnx
+
+      - name: Build backend
+        run: dotnet build IntelligentSupplyChain.slnx --configuration Release --no-restore
