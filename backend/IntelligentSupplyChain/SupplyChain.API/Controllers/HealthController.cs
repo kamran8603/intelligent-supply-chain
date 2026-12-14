@@ -9,6 +9,9 @@ public class HealthController : ControllerBase
     [HttpGet]
     public IActionResult Get()
     {
+       
+        int test = "hello";
+
         return Ok(new
         {
             status = "Healthy",
