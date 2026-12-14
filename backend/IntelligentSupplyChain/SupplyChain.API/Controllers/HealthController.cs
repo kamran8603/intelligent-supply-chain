@@ -12,7 +12,8 @@ public class HealthController : ControllerBase
         return Ok(new
         {
             status = "Healthy",
-            message = "Supply Chain API is running"
+            message = "Supply Chain API is running",
+            version = "1.0.1"
         });
     }
 }
