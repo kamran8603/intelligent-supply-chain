@@ -1,8 +1,15 @@
+
+using SupplyChain.API.Middlewares;
+using SupplyChain.Application.Interfaces;
+using SupplyChain.Application.Services;
+using SupplyChain.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddScoped<IHealthService, HealthServices>();
 // CORS Configuration
 builder.Services.AddCors(options =>
 {
@@ -17,7 +24,10 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddInfrastructure(builder.Configuration);
+
 var app = builder.Build();
+app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -32,4 +42,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+app.Run();  

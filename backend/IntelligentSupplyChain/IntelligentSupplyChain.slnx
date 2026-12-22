@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="SupplyChain.API/SupplyChain.API.csproj" />
+  <Project Path="SupplyChain.Application/SupplyChain.Application.csproj" Id="164b2fb7-5f4e-4f2d-9c93-9b605a7039fb" />
+  <Project Path="SupplyChain.Domain/SupplyChain.Domain.csproj" Id="a59926f4-0729-4505-840b-a075e5f4bad8" />
+  <Project Path="SupplyChain.Infrastructure/SupplyChain.Infrastructure.csproj" Id="3fed0e9a-094b-47ed-9a82-b05d93b260d1" />
 </Solution>
