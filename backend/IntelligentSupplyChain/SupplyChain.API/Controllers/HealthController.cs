@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SupplyChain.Application.Interfaces;
 
 namespace SupplyChain.API.Controllers;
 
@@ -6,14 +7,20 @@ namespace SupplyChain.API.Controllers;
 [Route("api/[controller]")]
 public class HealthController : ControllerBase
 {
+    private readonly IHealthService _healthService;
+    public HealthController(IHealthService healthService)
+    {
+        _healthService = healthService;
+    }
     [HttpGet]
     public IActionResult Get()
     {
         return Ok(new
         {
-            status = "Healthy",
-            message = "Supply Chain API is running",
-            version = "1.0.1"
+            status = "healthy",
+            message=_healthService.GetStatus(),
+            version="1.0.1"
         });
     }
+    
 }
