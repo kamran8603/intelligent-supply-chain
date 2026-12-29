@@ -10,6 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IHealthService, HealthServices>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 // CORS Configuration
 builder.Services.AddCors(options =>
 {
